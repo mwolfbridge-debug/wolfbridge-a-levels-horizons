@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08162b">
+<title>Beyond the known · A-Levels</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #f5f6f2;
+    --faint: #b5c6db;
+    --aqua: #80e9db;
+    --rule: #ffffff24;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at 80% 4%, #10344b 0%, transparent 53%), #08162b;
+    color: var(--ink);
+    font: 16px/1.5 system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  main { width: min(880px, 90%); margin: 0 auto; padding: 26px 0 44px }
+  nav, footer, .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+  a, button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 9px;
+    font: 550 14px/1.25 system-ui, sans-serif;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+  button { padding: 0 17px; border: 1px solid #ffffff45; border-radius: 100px }
+  a:hover, button:hover, summary:hover { color: var(--aqua); border-color: currentColor }
+  :focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px }
+  svg { flex: none }
+  #count { font-variant-numeric: tabular-nums; color: var(--aqua) }
+  header { position: relative; padding: clamp(32px, 6vh, 60px) 0 30px }
+  .sky { position: absolute; z-index: -1; right: 0; top: 8%; width: 26%; color: var(--aqua) }
+  h1, h2, h3, p { margin: 0 }
+  h1 { font: normal clamp(46px, 6.8vw, 74px)/1.06 var(--serif); letter-spacing: -.045em }
+  em { color: var(--aqua) }
+  header p { margin-top: 14px; color: var(--faint); text-wrap: pretty; max-width: 74% }
+  .row {
+    display: grid;
+    grid-template-columns: 37% minmax(0, 1fr);
+    gap: 28px;
+    padding: 21px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .prompt { display: grid; grid-template-columns: 34px 1fr; align-content: start; row-gap: 5px }
+  .step { color: var(--aqua); font-size: 12px; line-height: 32px; letter-spacing: .07em }
+  label { font: 26px/32px var(--serif) }
+  .prompt p, footer p, .note { color: var(--faint); font-size: 14px; line-height: 1.5 }
+  .prompt p { grid-column: 2; text-wrap: pretty }
+  textarea {
+    width: 100%;
+    min-width: 0;
+    display: block;
+    padding: 13px 16px;
+    font: inherit;
+    resize: vertical;
+    min-height: 82px;
+    color: var(--ink);
+    background: #112842b3;
+    border: 1px solid #7398ba75;
+    border-radius: 10px;
+  }
+  textarea::placeholder { color: #9fb3ca; opacity: 1 }
+  textarea:focus { background: #122b45; border-color: var(--aqua); outline: 1px solid var(--aqua) }
+  footer { border-top: 1px solid var(--rule); padding-top: 22px }
+  .save { min-height: 48px; padding: 0 26px; flex-shrink: 0; color: #092238; background: var(--aqua); border: none; font-size: 16px }
+  .save:hover { color: #08162b; background: #b5fff2 }
+  dialog {
+    width: min(620px, 92vw);
+    max-height: 85vh;
+    max-height: 85dvh;
+    margin: auto;
+    overflow-wrap: anywhere;
+    padding: clamp(20px, 4vw, 32px);
+    background: #0e213b;
+    color: var(--ink);
+    border: 1px solid #749cb881;
+    border-radius: 16px;
+  }
+  dialog::backdrop { background: #030b1ad6 }
+  h2 { font: normal 34px/1.1 var(--serif); letter-spacing: -.02em }
+  #close { width: 44px; padding: 0 }
+  .note { margin: 10px 0 20px }
+  details { border-top: 1px solid var(--rule) }
+  summary { padding: 16px 0; cursor: pointer; font: 21px/1.3 var(--serif); white-space: pre-wrap }
+  summary::marker { color: var(--aqua); font-size: 14px }
+  h3 { color: var(--aqua); font: 550 14px/1.5 system-ui, sans-serif; margin: 0 0 4px }
+  details p { white-space: pre-wrap; margin: 0 0 18px }
+  details button { margin-bottom: 16px }
+  [role="alert"] { color: #ffd0bb }
+  [role="alert"]:not(:empty) { margin-top: 12px }
+  @media (max-width: 690px) {
+    main { width: calc(100% - 40px); padding-top: 14px }
+    nav a, nav button { font-size: 13px; gap: 6px }
+    nav button { padding: 0 12px }
+    .sky { display: none }
+    header { padding: 31px 0 23px }
+    header p { max-width: none; margin-top: 10px; font-size: 15px }
+    h1 { font-size: clamp(34px, 9.9vw, 58px) }
+    .row { grid-template-columns: 1fr; gap: 12px; padding: 16px 0 }
+    .prompt { grid-template-columns: 27px 1fr; row-gap: 2px }
+    label { font-size: 24px }
+    .prompt p { grid-column: 1 / -1 }
+    textarea { min-height: 76px; padding: 12px }
+    footer { flex-direction: column-reverse; padding-top: 16px }
+    .save { width: 100% }
+  }
+  @media (max-width: 350px) {
+    nav svg { display: none }
+    main { width: calc(100% - 28px) }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Workspace">
+    <a href="../">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+      Back to A-Levels
+    </a>
+    <button type="button" id="browse" aria-haspopup="dialog">
+      <svg width="15" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4Z"/></svg>
+      Saved ideas <span id="count">0</span>
+    </button>
+  </nav>
+  <header>
+    <svg class="sky" viewBox="0 0 235 156" aria-hidden="true" fill="none" stroke="currentColor">
+      <ellipse cx="112" cy="81" rx="113" ry="28" transform="rotate(-26 112 81)" opacity=".36"/>
+      <ellipse cx="112" cy="81" rx="83" ry="46" transform="rotate(32 112 81)" opacity=".25" stroke-dasharray="2 5"/>
+      <circle cx="112" cy="81" r="36" opacity=".27"/>
+      <path d="M112 54Q114 79 134 81Q114 83 112 108Q110 83 90 81Q110 79 112 54Z" fill="currentColor"/>
+      <circle cx="203" cy="28" r="4" fill="currentColor"/>
+      <circle cx="47" cy="111" r="2.5" fill="currentColor"/>
+      <path d="M48 22v12m-6-6h12m131 72v10m-5-5h10"/>
+      <path d="M90 16h2m-63 59h2m128 59h2m53-59h2M73 139h2" stroke-width="2" opacity=".7"/>
+    </svg>
+    <h1>Beyond the <em>known</em></h1>
+    <p>Connect something you learned at A-Level with another idea. What could you test that you don’t yet know?</p>
+  </header>
+  <form id="idea">
+    <div class="row">
+      <div class="prompt">
+        <span class="step" aria-hidden="true">01</span>
+        <label for="question">Question</label>
+        <p id="ask">What would you like to find out?</p>
+      </div>
+      <textarea id="question" rows="2" required aria-describedby="ask" placeholder="What happens if …?"></textarea>
+    </div>
+    <div class="row">
+      <div class="prompt">
+        <span class="step" aria-hidden="true">02</span>
+        <label for="prediction">Prediction</label>
+        <p id="predict">What do you expect to observe, and why?</p>
+      </div>
+      <textarea id="prediction" rows="2" required aria-describedby="predict" placeholder="I think … because …"></textarea>
+    </div>
+    <div class="row">
+      <div class="prompt">
+        <span class="step" aria-hidden="true">03</span>
+        <label for="test">Test</label>
+        <p id="plan">What could you compare or measure? What result would change your mind?</p>
+      </div>
+      <textarea id="test" rows="3" required aria-describedby="plan" placeholder="I would compare …"></textarea>
+    </div>
+    <footer>
+      <p>Ideas stay in this browser on this device.</p>
+      <button class="save" type="submit">Save idea</button>
+    </footer>
+    <p role="alert" id="error"></p>
+  </form>
+  <p style="text-align:center;color:#a7baca;margin:26px 0 0;font-size:12px">Independent study project. Unaffiliated with Wolfson College or the University of Cambridge.</p>
+  <noscript>Enable JavaScript to save and revisit your ideas.</noscript>
+</main>
+<dialog id="journal" aria-labelledby="saved-title">
+  <div class="dialog-head">
+    <h2 id="saved-title">Saved ideas</h2>
+    <button id="close" type="button" aria-label="Close saved ideas" autofocus>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 3 12 12M3 15 15 3"/></svg>
+    </button>
+  </div>
+  <p class="note" id="message" role="status"></p>
+  <div id="entries"></div>
+  <p role="alert" id="storage-error"></p>
+</dialog>
+<script>
+  // Reuse the running player and its loaded speech when returning.
+  if (window.name === 'independent-study' && parent !== window) {
+    document.querySelector('nav a').addEventListener('click', event => {
+      event.preventDefault();
+      parent.postMessage('frontier-close', location.origin);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) parent.postMessage('frontier-close', location.origin);
+    });
+    parent.postMessage('frontier-ready', location.origin);
+  }
+
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const journal = byId('journal');
+  const form = byId('idea');
+  const fields = ['question', 'prediction', 'test'];
+  const prefix = 'alevels.frontier.idea.v1.';
+
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  }
+
+  function refresh(openKey) {
+    const entries = byId('entries');
+    const saved = [];
+    byId('storage-error').textContent = '';
+    try {
+      for (const key of Object.keys(localStorage).filter(k => k.startsWith(prefix)).sort().reverse()) {
+        let entry;
+        try {
+          entry = JSON.parse(localStorage.getItem(key));
+        } catch (error) {
+          if (error instanceof SyntaxError) continue;
+          throw error;
+        }
+        if (entry && fields.every(field => typeof entry[field] === 'string')) saved.push({ key, entry });
+      }
+    } catch {
+      byId('count').textContent = '';
+      byId('message').textContent = 'This browser has blocked access to saved ideas.';
+      entries.replaceChildren();
+      return;
+    }
+    entries.replaceChildren();
+    byId('count').textContent = saved.length;
+    byId('message').textContent = openKey ? 'Idea saved in this browser.' :
+      saved.length ? 'Select a question to revisit your prediction and test.' :
+        'Your first idea will appear here once you save it.';
+    for (const { key, entry } of saved) {
+      const details = document.createElement('details');
+      details.open = key === openKey;
+      details.append(element('summary', entry.question),
+        element('h3', 'Prediction'), element('p', entry.prediction),
+        element('h3', 'Test'), element('p', entry.test));
+      const remove = element('button', 'Delete idea');
+      remove.type = 'button';
+      remove.addEventListener('click', () => {
+        if (!confirm('Delete this idea from this browser?')) return;
+        try {
+          localStorage.removeItem(key);
+          refresh();
+          byId('close').focus();
+        } catch {
+          byId('storage-error').textContent = 'This browser could not delete the idea.';
+        }
+      });
+      details.append(remove);
+      entries.append(details);
+    }
+  }
+
+  function browse(openKey) {
+    refresh(openKey);
+    journal.showModal();
+    journal.scrollTop = 0;
+  }
+
+  byId('browse').addEventListener('click', () => browse());
+  byId('close').addEventListener('click', () => journal.close());
+  form.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    byId('error').textContent = '';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const entry = {};
+    for (const id of fields) {
+      const field = byId(id);
+      entry[id] = field.value.trim();
+      if (!entry[id]) {
+        field.setCustomValidity('Please add your ' + id + '.');
+        field.reportValidity();
+        return;
+      }
+    }
+    const key = prefix + Date.now() + '.' + Math.random().toString(36).slice(2);
+    try {
+      localStorage.setItem(key, JSON.stringify(entry));
+    } catch {
+      byId('error').textContent = 'Unable to save in this browser. Copy your work before leaving this page.';
+      return;
+    }
+    form.reset();
+    byId('error').textContent = '';
+    browse(key);
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key.startsWith(prefix)) refresh();
+  });
+  refresh();
+</script>
+</body>
+</html>
